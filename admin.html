@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClinicCare - Tra Cứu &amp; Quản Lý Lịch Hẹn</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">Khám sức khỏe</div>
+    <nav class="nav-links">
+      <a href="bt38.html">Trang chủ </a>
+      <a href="index.html">Đặt lịch khám</a>
+      <a href="admin.html" class="active">Quản lý lịch hẹn</a>
+      <a href="baitapcu\baitap37.html">Bài tập 37</a>
+    </nav>
+  </header>
+
+  <main class="container container-wide">
+    <section class="card">
+      <h1>Danh Sách Lịch Hẹn Khám Bệnh</h1>
+
+      <div class="toolbar">
+        <div class="form-group flex-1">
+          <label for="searchInput">Tìm kiếm theo SĐT hoặc Mã lịch hẹn</label>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Ví dụ: 0912345678 hoặc CC-4821..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="sortSelect">Sắp xếp theo ngày khám</label>
+          <select id="sortSelect">
+            <option value="asc">Ngày khám: Tăng dần</option>
+            <option value="desc">Ngày khám: Giảm dần</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã lịch hẹn</th>
+              <th>Họ tên</th>
+              <th>Số điện thoại</th>
+              <th>Khoa</th>
+              <th>Ngày giờ khám</th>
+              <th>Trạng thái</th>
+              <th>Cập nhật trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentTableBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyMessage" class="empty-msg"></p>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

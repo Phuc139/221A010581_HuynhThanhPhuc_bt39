@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClinicCare - Đặt Lịch Khám Bệnh</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">Khám Bệnh</div>
+    <nav class="nav-links">
+      <a href="bt38.html">Trang chủ</a>
+      <a href="index.html" class="active">Đặt lịch khám</a>
+      <a href="admin.html">Quản lý lịch hẹn</a>
+      <a href="baitapcu\baitap37.html">Bài tập 37</a>
+
+      <div class="dropdown">
+        <button type="button" class="dropbtn">Bài tập T4 - T8 ▾</button>
+        <div class="dropdown-content">
+          <a href="baitapcu/t4.html">Bài T4</a>
+          <a href="baitapcu/t5.html">Bài T5</a>
+          <a href="baitapcu/t6.html">Bài T6</a>
+          <a href="baitapcu/t7.html">Bài T7</a>
+          <a href="baitapcu/t8.html">Bài T8</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button type="button" class="dropbtn">Bài tập K4 - K8 ▾</button>
+        <div class="dropdown-content">
+          <a href="baitapcu/k4.html">Bài K4</a>
+          <a href="baitapcu/k5.html">Bài K5</a>
+          <a href="baitapcu/k6.html">Bài K6</a>
+          <a href="baitapcu/k7.html">Bài K7</a>
+          <a href="baitapcu/k8.html">Bài K8</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Đặt Lịch Khám Bệnh</h1>
+      <p class="subtitle">Vui lòng điền đầy đủ thông tin để giữ lịch khám.</p>
+
+      <form id="bookingForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Họ tên bệnh nhân *</label>
+          <input type="text" id="fullName" placeholder="Ví dụ: Huỳnh Thanh Phúc" />
+          <small class="error-msg" id="fullNameError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Số điện thoại (10 số, bắt đầu bằng 0) *</label>
+          <input type="tel" id="phone" placeholder="Ví dụ: 0912345678" maxlength="10" />
+          <small class="error-msg" id="phoneError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Ví dụ: benhnhan@gmail.com" />
+          <small class="error-msg" id="emailError"></small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="department">Khoa khám *</label>
+            <select id="department">
+              <option value="">-- Chọn khoa khám --</option>
+              <option value="Nội">Nội</option>
+              <option value="Ngoại">Ngoại</option>
+              <option value="Nhi">Nhi</option>
+              <option value="Răng Hàm Mặt">Răng Hàm Mặt</option>
+            </select>
+            <small class="error-msg" id="departmentError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="date">Ngày khám *</label>
+            <input type="date" id="date" />
+            <small class="error-msg" id="dateError"></small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="timeSlot">Khung giờ khám *</label>
+          <select id="timeSlot">
+            <option value="">-- Chọn khung giờ --</option>
+            <option value="Sáng: 08:00 - 11:30">Sáng: 08:00 - 11:30</option>
+            <option value="Chiều: 13:30 - 17:00">Chiều: 13:30 - 17:00</option>
+          </select>
+          <small class="error-msg" id="timeSlotError"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="symptoms">Triệu chứng bệnh *</label>
+          <textarea id="symptoms" rows="4" placeholder="Mô tả triệu chứng hiện tại..."></textarea>
+          <small class="error-msg" id="symptomsError"></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Đặt lịch</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="successModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box">
+      <h2>Đặt Lịch Thành Công!</h2>
+      <p>Mã lịch hẹn của bạn là:</p>
+      <div class="code-badge" id="generatedCode">CC-0000-01012026</div>
+      <p id="modalSummary" class="modal-summary"></p>
+      <div class="btn-group">
+        <a href="admin.html" class="btn btn-secondary">Xem danh sách lịch hẹn</a>
+        <button type="button" id="closeModalBtn" class="btn btn-primary">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/booking.js"></script>
+</body>
+</html>
